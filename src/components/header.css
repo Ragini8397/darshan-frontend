@@ -1,11 +1,14 @@
+/* Header Container */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: #0a3a66;
   padding: 10px 30px;
+  color: white;
 }
 
+/* Logo Section */
 .logo-area {
   display: flex;
   align-items: center;
@@ -19,48 +22,89 @@
 .logo-area h2 {
   color: #f5c16c;
   font-weight: 600;
+  margin: 0;
 }
 
+/* Navigation */
 .nav {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 6px;
 }
 
+/* Nav Links */
 .nav a,
 .nav span {
   color: white;
   text-decoration: none;
   cursor: pointer;
   font-weight: 500;
+  padding: 4px 6px;
+  transition: color 0.3s ease;
 }
 
+.nav a:hover,
+.nav span:hover {
+  color: #ffd700;
+}
+
+/* Dropdown Container */
 .dropdown {
   position: relative;
+  /* display: inline-block; */
 }
 
+/* Dropdown Title */
+.dropdown-title {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Arrow Animation */
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.dropdown:hover .arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
 .dropdown-menu {
   position: absolute;
-  top: 30px;
+  top: 100%;          /* directly attached */
   left: 0;
-  background: white;
-  min-width: 180px;
-  display: none;
-  flex-direction: column;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  z-index: 100;
+  background-color: #123c69;
+  min-width: 200px;
+  border-radius: 6px;
+  padding: 5px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px);
+  transition: all 0.2s ease;
+
+  z-index: 1000;
 }
 
+/* Show Menu */
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Dropdown Links */
 .dropdown-menu a {
-  color: #0a3a66;
-  padding: 10px;
+  display: block;
+  padding: 10px 15px;
+  color: white;
   text-decoration: none;
+  transition: background 0.2s ease;
 }
 
 .dropdown-menu a:hover {
-  background: #f5f5f5;
-}
-
-.dropdown:hover .dropdown-menu {
-  display: flex;
+  background-color: #ffd700;
+  color: black;
 }

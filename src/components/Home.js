@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import VideoSection from "./VideoSection";
+import ImageGallery from "./ImageGallery";
 
 function Home({ text }) {
   const navigate = useNavigate(); // 👈 define navigate here
@@ -15,6 +16,8 @@ function Home({ text }) {
         <h2>{text.darshanInfoTitle}</h2>
         <p>{text.darshanInfoText}</p>
       </section>
+
+      <ImageGallery />
 
       <VideoSection />
 

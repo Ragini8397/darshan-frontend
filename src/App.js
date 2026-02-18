@@ -6,6 +6,7 @@ import Register from "./components/Register";
 import Footer from "./components/Footer";
 import content from "./data/content";
 import "./App.css";
+
 import AboutKunj from "./pages/AboutKunj";
 import AboutVrindavan from "./pages/AboutVrindavan";
 import AboutHitopasana from "./pages/AboutHitopasana";
@@ -20,6 +21,11 @@ import YoutubeChannels from "./pages/YoutubeChannels";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 
+/* 🔥 NEW IMPORTS */
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Slots from "./pages/Slots";
+import MyTickets from "./pages/MyTickets";
 
 function App() {
   const [lang, setLang] = useState("en");
@@ -29,9 +35,8 @@ function App() {
       <Header lang={lang} setLang={setLang} />
 
       <Routes>
-        <Route path="/" element={<Home text={content[lang]} />} />
-        <Route path="/register" element={<Register text={content[lang]} />} />
-        <Route path="/" element={<Home />} />
+        {/* 🌸 Existing Pages */}
+        <Route path="/" element={<Home text={content[lang]} />} />        <Route path="/register" element={<Register text={content[lang]} />} />
         <Route path="/about-kunj" element={<AboutKunj />} />
         <Route path="/about-vrindavan" element={<AboutVrindavan />} />
         <Route path="/about-hitopasana" element={<AboutHitopasana />} />
@@ -45,6 +50,12 @@ function App() {
         <Route path="/youtube-channels" element={<YoutubeChannels />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/blog" element={<Blog />} />
+
+        {/* NEW BOOKING ROUTES */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/slots/:eventId" element={<Slots />} />
+        <Route path="/my-tickets" element={<MyTickets />} />
       </Routes>
 
       <Footer text={content[lang]} />

@@ -1,0 +1,4 @@
+function Home() {
+  return <h1>Welcome to Radha Keli Kunj 🌸</h1>;
+}
+export default Home;

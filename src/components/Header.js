@@ -4,14 +4,14 @@ import "./header.css";
 function Header() {
   return (
     <header className="header">
-      {/* Left Logo / Title */}
+      
+      {/* Logo */}
       <div className="logo-area">
         <img
           src="https://radhakelikunj.com/wp-content/uploads/2024/07/Radha-Keli-Kunj-Logo-Yellow.png"
           alt="Radha Keli Kunj"
           className="logo"
         />
-        {/* <h2>Radha Keli Kunj</h2> */}
       </div>
 
       {/* Navigation */}
@@ -20,7 +20,9 @@ function Header() {
 
         {/* About Dropdown */}
         <div className="dropdown">
-          <span>About ▾</span>
+          <span className="dropdown-title">
+            About <span className="arrow">▾</span>
+          </span>
           <div className="dropdown-menu">
             <Link to="/about-kunj">Radha Keli Kunj</Link>
             <Link to="/about-vrindavan">Vrindavan</Link>
@@ -30,7 +32,9 @@ function Header() {
 
         {/* Media Dropdown */}
         <div className="dropdown">
-          <span>Media ▾</span>
+          <span className="dropdown-title">
+            Media <span className="arrow">▾</span>
+          </span>
           <div className="dropdown-menu">
             <Link to="/photos">Photos</Link>
             <Link to="/audios">Audios</Link>
@@ -40,11 +44,26 @@ function Header() {
 
         {/* Videos Dropdown */}
         <div className="dropdown">
-          <span>Videos ▾</span>
+          <span className="dropdown-title">
+            Videos <span className="arrow">▾</span>
+          </span>
           <div className="dropdown-menu">
             <Link to="/daily-darshan">Daily Darshan</Link>
             <Link to="/ekanting">Ekanting</Link>
             <Link to="/seva-videos">Seva Videos</Link>
+          </div>
+        </div>
+
+        {/* Darshan Booking Dropdown */}
+        <div className="dropdown">
+          <span className="dropdown-title">
+            Darshan Booking <span className="arrow">▾</span>
+          </span>
+          <div className="dropdown-menu">
+            <Link to="/login">Login</Link>
+            <Link to="/register">Register</Link>
+            <Link to="/dashboard">Book Slot</Link>
+            <Link to="/my-tickets">My Tickets</Link>
           </div>
         </div>
 
